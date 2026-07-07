@@ -1,0 +1,636 @@
+import type { PropertyDetail } from "@/modules/landlord/types/property";
+import type { Room } from "@/modules/landlord/types/room";
+import type { Tenant } from "@/modules/landlord/types/tenant";
+
+function createTenant(
+  id: string,
+  fullName: string,
+  gender: Tenant["gender"],
+  phone: string,
+  alternatePhone: string,
+  moveInDate: string,
+  defaultDueDate: number,
+  aadhaarNumber: string,
+  fatherName: string,
+): Tenant {
+  return {
+    id,
+    fullName,
+    gender,
+    phone,
+    alternatePhone,
+    moveInDate,
+    defaultDueDate,
+    aadhaarNumber,
+    fatherName,
+  };
+}
+
+function occupiedRoom(
+  id: string,
+  roomNumber: string,
+  tenants: Tenant[],
+  marker: Room["marker"],
+): Room {
+  return {
+    id,
+    roomNumber,
+    status: "occupied",
+    tenants,
+    marker,
+  };
+}
+
+function vacantRoom(
+  id: string,
+  roomNumber: string,
+  marker: Room["marker"],
+): Room {
+  return {
+    id,
+    roomNumber,
+    status: "vacant",
+    tenants: [],
+    marker,
+  };
+}
+
+const sunriseTenants = {
+  arjun: createTenant(
+    "t-001",
+    "Arjun Mehta",
+    "male",
+    "+91 98765 43210",
+    "+91 98123 45678",
+    "2024-03-15",
+    5,
+    "XXXX-XXXX-4521",
+    "Ramesh Mehta",
+  ),
+  priya: createTenant(
+    "t-002",
+    "Priya Sharma",
+    "female",
+    "+91 98765 43211",
+    "+91 98123 45679",
+    "2024-04-01",
+    1,
+    "XXXX-XXXX-7832",
+    "Sunil Sharma",
+  ),
+  rohan: createTenant(
+    "t-003",
+    "Rohan Gupta",
+    "male",
+    "+91 98765 43212",
+    "+91 98123 45680",
+    "2024-02-10",
+    5,
+    "XXXX-XXXX-1290",
+    "Amit Gupta",
+  ),
+  neha: createTenant(
+    "t-004",
+    "Neha Verma",
+    "female",
+    "+91 98765 43213",
+    "+91 98123 45681",
+    "2024-05-20",
+    10,
+    "XXXX-XXXX-3344",
+    "Rajesh Verma",
+  ),
+  vikram: createTenant(
+    "t-005",
+    "Vikram Singh",
+    "male",
+    "+91 98765 43214",
+    "+91 98123 45682",
+    "2024-01-08",
+    1,
+    "XXXX-XXXX-5567",
+    "Harpreet Singh",
+  ),
+  ananya: createTenant(
+    "t-006",
+    "Ananya Iyer",
+    "female",
+    "+91 98765 43215",
+    "+91 98123 45683",
+    "2024-06-12",
+    5,
+    "XXXX-XXXX-8899",
+    "Krishnan Iyer",
+  ),
+  kabir: createTenant(
+    "t-007",
+    "Kabir Khan",
+    "male",
+    "+91 98765 43216",
+    "+91 98123 45684",
+    "2024-07-01",
+    10,
+    "XXXX-XXXX-2211",
+    "Imran Khan",
+  ),
+  divya: createTenant(
+    "t-008",
+    "Divya Patel",
+    "female",
+    "+91 98765 43217",
+    "+91 98123 45685",
+    "2024-03-22",
+    1,
+    "XXXX-XXXX-6678",
+    "Mahesh Patel",
+  ),
+  aditya: createTenant(
+    "t-009",
+    "Aditya Joshi",
+    "male",
+    "+91 98765 43218",
+    "+91 98123 45686",
+    "2024-08-15",
+    5,
+    "XXXX-XXXX-9900",
+    "Sanjay Joshi",
+  ),
+  kavya: createTenant(
+    "t-010",
+    "Kavya Reddy",
+    "female",
+    "+91 98765 43219",
+    "+91 98123 45687",
+    "2024-04-18",
+    10,
+    "XXXX-XXXX-1122",
+    "Venkat Reddy",
+  ),
+  manish: createTenant(
+    "t-011",
+    "Manish Agarwal",
+    "male",
+    "+91 98765 43220",
+    "+91 98123 45688",
+    "2024-02-28",
+    1,
+    "XXXX-XXXX-3345",
+    "Pankaj Agarwal",
+  ),
+  shreya: createTenant(
+    "t-012",
+    "Shreya Nair",
+    "female",
+    "+91 98765 43221",
+    "+91 98123 45689",
+    "2024-09-05",
+    5,
+    "XXXX-XXXX-7788",
+    "Suresh Nair",
+  ),
+  rahul: createTenant(
+    "t-013",
+    "Rahul Malhotra",
+    "male",
+    "+91 98765 43222",
+    "+91 98123 45690",
+    "2024-05-10",
+    10,
+    "XXXX-XXXX-4455",
+    "Vijay Malhotra",
+  ),
+  pooja: createTenant(
+    "t-014",
+    "Pooja Desai",
+    "female",
+    "+91 98765 43223",
+    "+91 98123 45691",
+    "2024-06-25",
+    1,
+    "XXXX-XXXX-6679",
+    "Nitin Desai",
+  ),
+  sameer: createTenant(
+    "t-015",
+    "Sameer Bhatt",
+    "male",
+    "+91 98765 43224",
+    "+91 98123 45692",
+    "2024-07-14",
+    5,
+    "XXXX-XXXX-8890",
+    "Dinesh Bhatt",
+  ),
+  ishita: createTenant(
+    "t-016",
+    "Ishita Banerjee",
+    "female",
+    "+91 98765 43225",
+    "+91 98123 45693",
+    "2024-08-02",
+    10,
+    "XXXX-XXXX-2233",
+    "Amit Banerjee",
+  ),
+  nikhil: createTenant(
+    "t-017",
+    "Nikhil Choudhary",
+    "male",
+    "+91 98765 43226",
+    "+91 98123 45694",
+    "2024-01-20",
+    1,
+    "XXXX-XXXX-5568",
+    "Om Prakash Choudhary",
+  ),
+  tanvi: createTenant(
+    "t-018",
+    "Tanvi Kulkarni",
+    "female",
+    "+91 98765 43227",
+    "+91 98123 45695",
+    "2024-10-01",
+    5,
+    "XXXX-XXXX-9911",
+    "Prakash Kulkarni",
+  ),
+};
+
+const sunriseRooms: Room[] = [
+  occupiedRoom("r-101", "101", [sunriseTenants.arjun, sunriseTenants.priya, sunriseTenants.rohan], {
+    roomNumber: "101",
+    top: 18,
+    left: 12,
+  }),
+  occupiedRoom("r-102", "102", [sunriseTenants.neha, sunriseTenants.vikram, sunriseTenants.ananya], {
+    roomNumber: "102",
+    top: 18,
+    left: 28,
+  }),
+  occupiedRoom("r-103", "103", [sunriseTenants.kabir, sunriseTenants.divya], {
+    roomNumber: "103",
+    top: 18,
+    left: 44,
+  }),
+  occupiedRoom("r-104", "104", [sunriseTenants.aditya, sunriseTenants.kavya], {
+    roomNumber: "104",
+    top: 18,
+    left: 60,
+  }),
+  occupiedRoom("r-105", "105", [sunriseTenants.manish, sunriseTenants.shreya], {
+    roomNumber: "105",
+    top: 18,
+    left: 76,
+  }),
+  occupiedRoom("r-106", "106", [sunriseTenants.rahul, sunriseTenants.pooja], {
+    roomNumber: "106",
+    top: 52,
+    left: 20,
+  }),
+  occupiedRoom("r-107", "107", [sunriseTenants.sameer, sunriseTenants.ishita], {
+    roomNumber: "107",
+    top: 52,
+    left: 40,
+  }),
+  occupiedRoom("r-108", "108", [sunriseTenants.nikhil, sunriseTenants.tanvi], {
+    roomNumber: "108",
+    top: 52,
+    left: 60,
+  }),
+  vacantRoom("r-109", "109", { roomNumber: "109", top: 72, left: 35 }),
+  vacantRoom("r-110", "110", { roomNumber: "110", top: 72, left: 55 }),
+];
+
+export const DUMMY_PROPERTY_DETAILS: PropertyDetail[] = [
+  {
+    id: "prop-001",
+    name: "Sunrise Residency",
+    address: "Sector 18, Noida",
+    fullAddress: "Plot 42, Block C, Sector 18, Noida, Uttar Pradesh 201301",
+    totalRooms: 20,
+    occupiedRooms: 18,
+    vacantRooms: 2,
+    monthlyIncome: 144000,
+    status: "active",
+    statistics: {
+      totalRooms: 20,
+      occupiedRooms: 18,
+      vacantRooms: 2,
+      totalTenants: 18,
+      girls: 8,
+      boys: 10,
+    },
+    accountSummary: {
+      netCollectedAmount: 1280000,
+      thisMonthCollection: 84000,
+      paidTenantsCount: 14,
+      dueTenantsCount: 3,
+    },
+    rooms: sunriseRooms,
+  },
+  {
+    id: "prop-002",
+    name: "Green Valley Apartment",
+    address: "Koramangala, Bangalore",
+    fullAddress: "12th Main Road, Koramangala 5th Block, Bangalore, Karnataka 560095",
+    totalRooms: 12,
+    occupiedRooms: 10,
+    vacantRooms: 2,
+    monthlyIncome: 85000,
+    status: "active",
+    statistics: {
+      totalRooms: 12,
+      occupiedRooms: 10,
+      vacantRooms: 2,
+      totalTenants: 14,
+      girls: 6,
+      boys: 8,
+    },
+    accountSummary: {
+      netCollectedAmount: 920000,
+      thisMonthCollection: 62000,
+      paidTenantsCount: 11,
+      dueTenantsCount: 2,
+    },
+    rooms: [
+      occupiedRoom("gv-201", "201", [
+        createTenant("gv-t1", "Aarav Menon", "male", "+91 91234 56701", "+91 91234 56702", "2024-02-15", 1, "XXXX-XXXX-1101", "Suresh Menon"),
+        createTenant("gv-t2", "Meera Nambiar", "female", "+91 91234 56703", "+91 91234 56704", "2024-03-01", 5, "XXXX-XXXX-1102", "Ravi Nambiar"),
+      ], { roomNumber: "201", top: 20, left: 15 }),
+      occupiedRoom("gv-202", "202", [
+        createTenant("gv-t3", "Karan Deshpande", "male", "+91 91234 56705", "+91 91234 56706", "2024-04-10", 10, "XXXX-XXXX-1103", "Anil Deshpande"),
+      ], { roomNumber: "202", top: 20, left: 35 }),
+      occupiedRoom("gv-203", "203", [
+        createTenant("gv-t4", "Sneha Rao", "female", "+91 91234 56707", "+91 91234 56708", "2024-05-05", 1, "XXXX-XXXX-1104", "Gopal Rao"),
+        createTenant("gv-t5", "Ritesh Pillai", "male", "+91 91234 56709", "+91 91234 56710", "2024-05-20", 5, "XXXX-XXXX-1105", "Mohan Pillai"),
+      ], { roomNumber: "203", top: 20, left: 55 }),
+      occupiedRoom("gv-204", "204", [
+        createTenant("gv-t6", "Lakshmi Iyer", "female", "+91 91234 56711", "+91 91234 56712", "2024-06-01", 10, "XXXX-XXXX-1106", "Subramanian Iyer"),
+      ], { roomNumber: "204", top: 20, left: 75 }),
+      occupiedRoom("gv-205", "205", [
+        createTenant("gv-t7", "Harsh Varma", "male", "+91 91234 56713", "+91 91234 56714", "2024-07-12", 1, "XXXX-XXXX-1107", "Ashok Varma"),
+        createTenant("gv-t8", "Nidhi Saxena", "female", "+91 91234 56715", "+91 91234 56716", "2024-07-25", 5, "XXXX-XXXX-1108", "Raj Saxena"),
+      ], { roomNumber: "205", top: 50, left: 20 }),
+      occupiedRoom("gv-206", "206", [
+        createTenant("gv-t9", "Varun Bhatia", "male", "+91 91234 56717", "+91 91234 56718", "2024-08-08", 10, "XXXX-XXXX-1109", "Sanjay Bhatia"),
+        createTenant("gv-t10", "Anjali Kapoor", "female", "+91 91234 56719", "+91 91234 56720", "2024-08-20", 1, "XXXX-XXXX-1110", "Rakesh Kapoor"),
+      ], { roomNumber: "206", top: 50, left: 45 }),
+      occupiedRoom("gv-207", "207", [
+        createTenant("gv-t11", "Dev Malhotra", "male", "+91 91234 56721", "+91 91234 56722", "2024-09-01", 5, "XXXX-XXXX-1111", "Vikram Malhotra"),
+      ], { roomNumber: "207", top: 50, left: 70 }),
+      occupiedRoom("gv-208", "208", [
+        createTenant("gv-t12", "Riya Ghosh", "female", "+91 91234 56723", "+91 91234 56724", "2024-09-15", 10, "XXXX-XXXX-1112", "Amit Ghosh"),
+        createTenant("gv-t13", "Siddharth Das", "male", "+91 91234 56725", "+91 91234 56726", "2024-10-01", 1, "XXXX-XXXX-1113", "Pradip Das"),
+      ], { roomNumber: "208", top: 75, left: 30 }),
+      occupiedRoom("gv-209", "209", [
+        createTenant("gv-t14", "Tarun Sethi", "male", "+91 91234 56727", "+91 91234 56728", "2024-10-10", 5, "XXXX-XXXX-1114", "Harish Sethi"),
+      ], { roomNumber: "209", top: 75, left: 55 }),
+      vacantRoom("gv-210", "210", { roomNumber: "210", top: 75, left: 75 }),
+    ],
+  },
+  {
+    id: "prop-003",
+    name: "City View PG",
+    address: "MG Road, Pune",
+    fullAddress: "Near Deccan Gymkhana, MG Road, Pune, Maharashtra 411001",
+    totalRooms: 30,
+    occupiedRooms: 28,
+    vacantRooms: 2,
+    monthlyIncome: 210000,
+    status: "active",
+    statistics: {
+      totalRooms: 30,
+      occupiedRooms: 28,
+      vacantRooms: 2,
+      totalTenants: 20,
+      girls: 11,
+      boys: 9,
+    },
+    accountSummary: {
+      netCollectedAmount: 2450000,
+      thisMonthCollection: 125000,
+      paidTenantsCount: 17,
+      dueTenantsCount: 3,
+    },
+    rooms: [
+      occupiedRoom("cv-301", "301", [
+        createTenant("cv-t1", "Aisha Khan", "female", "+91 92345 67801", "+91 92345 67802", "2024-01-10", 1, "XXXX-XXXX-2201", "Salman Khan"),
+        createTenant("cv-t2", "Mohit Shah", "male", "+91 92345 67803", "+91 92345 67804", "2024-01-15", 5, "XXXX-XXXX-2202", "Jayesh Shah"),
+      ], { roomNumber: "301", top: 15, left: 10 }),
+      occupiedRoom("cv-302", "302", [
+        createTenant("cv-t3", "Fatima Ali", "female", "+91 92345 67805", "+91 92345 67806", "2024-02-01", 10, "XXXX-XXXX-2203", "Rashid Ali"),
+      ], { roomNumber: "302", top: 15, left: 30 }),
+      occupiedRoom("cv-303", "303", [
+        createTenant("cv-t4", "Gaurav Pawar", "male", "+91 92345 67807", "+91 92345 67808", "2024-02-20", 1, "XXXX-XXXX-2204", "Dilip Pawar"),
+        createTenant("cv-t5", "Sana Mirza", "female", "+91 92345 67809", "+91 92345 67810", "2024-03-05", 5, "XXXX-XXXX-2205", "Asif Mirza"),
+      ], { roomNumber: "303", top: 15, left: 50 }),
+      occupiedRoom("cv-304", "304", [
+        createTenant("cv-t6", "Pranav Kulkarni", "male", "+91 92345 67811", "+91 92345 67812", "2024-03-18", 10, "XXXX-XXXX-2206", "Madhav Kulkarni"),
+        createTenant("cv-t7", "Isha Deshmukh", "female", "+91 92345 67813", "+91 92345 67814", "2024-04-01", 1, "XXXX-XXXX-2207", "Vilas Deshmukh"),
+      ], { roomNumber: "304", top: 15, left: 70 }),
+      occupiedRoom("cv-305", "305", [
+        createTenant("cv-t8", "Nisha Patil", "female", "+91 92345 67815", "+91 92345 67816", "2024-04-15", 5, "XXXX-XXXX-2208", "Ramesh Patil"),
+      ], { roomNumber: "305", top: 40, left: 15 }),
+      occupiedRoom("cv-306", "306", [
+        createTenant("cv-t9", "Akash Jadhav", "male", "+91 92345 67817", "+91 92345 67818", "2024-05-01", 10, "XXXX-XXXX-2209", "Sunil Jadhav"),
+        createTenant("cv-t10", "Pallavi More", "female", "+91 92345 67819", "+91 92345 67820", "2024-05-12", 1, "XXXX-XXXX-2210", "Anil More"),
+      ], { roomNumber: "306", top: 40, left: 40 }),
+      occupiedRoom("cv-307", "307", [
+        createTenant("cv-t11", "Zara Sheikh", "female", "+91 92345 67821", "+91 92345 67822", "2024-06-01", 5, "XXXX-XXXX-2211", "Imran Sheikh"),
+        createTenant("cv-t12", "Yash Thakur", "male", "+91 92345 67823", "+91 92345 67824", "2024-06-15", 10, "XXXX-XXXX-2212", "Rajesh Thakur"),
+      ], { roomNumber: "307", top: 40, left: 65 }),
+      occupiedRoom("cv-308", "308", [
+        createTenant("cv-t13", "Simran Kaur", "female", "+91 92345 67825", "+91 92345 67826", "2024-07-01", 1, "XXXX-XXXX-2213", "Harjeet Kaur"),
+      ], { roomNumber: "308", top: 65, left: 20 }),
+      occupiedRoom("cv-309", "309", [
+        createTenant("cv-t14", "Ravi Shankar", "male", "+91 92345 67827", "+91 92345 67828", "2024-07-20", 5, "XXXX-XXXX-2214", "Murali Shankar"),
+        createTenant("cv-t15", "Deepa Menon", "female", "+91 92345 67829", "+91 92345 67830", "2024-08-01", 10, "XXXX-XXXX-2215", "Krishna Menon"),
+      ], { roomNumber: "309", top: 65, left: 45 }),
+      occupiedRoom("cv-310", "310", [
+        createTenant("cv-t16", "Bhavna Joshi", "female", "+91 92345 67831", "+91 92345 67832", "2024-08-15", 1, "XXXX-XXXX-2216", "Mahendra Joshi"),
+        createTenant("cv-t17", "Chetan Rao", "male", "+91 92345 67833", "+91 92345 67834", "2024-09-01", 5, "XXXX-XXXX-2217", "Vishwanath Rao"),
+      ], { roomNumber: "310", top: 65, left: 70 }),
+      vacantRoom("cv-311", "311", { roomNumber: "311", top: 85, left: 35 }),
+    ],
+  },
+  {
+    id: "prop-004",
+    name: "Royal Heights",
+    address: "Bandra West, Mumbai",
+    fullAddress: "Hill Road, Bandra West, Mumbai, Maharashtra 400050",
+    totalRooms: 8,
+    occupiedRooms: 7,
+    vacantRooms: 1,
+    monthlyIncome: 175000,
+    status: "active",
+    statistics: {
+      totalRooms: 8,
+      occupiedRooms: 7,
+      vacantRooms: 1,
+      totalTenants: 10,
+      girls: 4,
+      boys: 6,
+    },
+    accountSummary: {
+      netCollectedAmount: 1560000,
+      thisMonthCollection: 98000,
+      paidTenantsCount: 8,
+      dueTenantsCount: 2,
+    },
+    rooms: [
+      occupiedRoom("rh-401", "401", [
+        createTenant("rh-t1", "Aman Khanna", "male", "+91 93456 78901", "+91 93456 78902", "2024-03-01", 1, "XXXX-XXXX-3301", "Raj Khanna"),
+        createTenant("rh-t2", "Kiara Mehta", "female", "+91 93456 78903", "+91 93456 78904", "2024-03-15", 5, "XXXX-XXXX-3302", "Vikram Mehta"),
+      ], { roomNumber: "401", top: 22, left: 18 }),
+      occupiedRoom("rh-402", "402", [
+        createTenant("rh-t3", "Farhan Sheikh", "male", "+91 93456 78905", "+91 93456 78906", "2024-04-01", 10, "XXXX-XXXX-3303", "Salim Sheikh"),
+      ], { roomNumber: "402", top: 22, left: 42 }),
+      occupiedRoom("rh-403", "403", [
+        createTenant("rh-t4", "Natasha D'Souza", "female", "+91 93456 78907", "+91 93456 78908", "2024-04-20", 1, "XXXX-XXXX-3304", "Francis D'Souza"),
+        createTenant("rh-t5", "Imran Qureshi", "male", "+91 93456 78909", "+91 93456 78910", "2024-05-05", 5, "XXXX-XXXX-3305", "Ahmed Qureshi"),
+      ], { roomNumber: "403", top: 22, left: 66 }),
+      occupiedRoom("rh-404", "404", [
+        createTenant("rh-t6", "Sana Merchant", "female", "+91 93456 78911", "+91 93456 78912", "2024-06-01", 10, "XXXX-XXXX-3306", "Yusuf Merchant"),
+      ], { roomNumber: "404", top: 50, left: 25 }),
+      occupiedRoom("rh-405", "405", [
+        createTenant("rh-t7", "Rohan Kapadia", "male", "+91 93456 78913", "+91 93456 78914", "2024-06-15", 1, "XXXX-XXXX-3307", "Harsh Kapadia"),
+        createTenant("rh-t8", "Mira Shah", "female", "+91 93456 78915", "+91 93456 78916", "2024-07-01", 5, "XXXX-XXXX-3308", "Ketan Shah"),
+      ], { roomNumber: "405", top: 50, left: 55 }),
+      occupiedRoom("rh-406", "406", [
+        createTenant("rh-t9", "Dev Patel", "male", "+91 93456 78917", "+91 93456 78918", "2024-07-20", 10, "XXXX-XXXX-3309", "Nilesh Patel"),
+        createTenant("rh-t10", "Zainab Khan", "female", "+91 93456 78919", "+91 93456 78920", "2024-08-05", 1, "XXXX-XXXX-3310", "Firoz Khan"),
+      ], { roomNumber: "406", top: 75, left: 40 }),
+      vacantRoom("rh-407", "407", { roomNumber: "407", top: 75, left: 65 }),
+    ],
+  },
+  {
+    id: "prop-005",
+    name: "Lake Side Residency",
+    address: "Salt Lake, Kolkata",
+    fullAddress: "Sector V, Salt Lake, Kolkata, West Bengal 700091",
+    totalRooms: 15,
+    occupiedRooms: 12,
+    vacantRooms: 3,
+    monthlyIncome: 96000,
+    status: "active",
+    statistics: {
+      totalRooms: 15,
+      occupiedRooms: 12,
+      vacantRooms: 3,
+      totalTenants: 16,
+      girls: 7,
+      boys: 9,
+    },
+    accountSummary: {
+      netCollectedAmount: 780000,
+      thisMonthCollection: 54000,
+      paidTenantsCount: 12,
+      dueTenantsCount: 4,
+    },
+    rooms: [
+      occupiedRoom("ls-501", "501", [
+        createTenant("ls-t1", "Abhishek Sen", "male", "+91 94567 89001", "+91 94567 89002", "2024-02-01", 1, "XXXX-XXXX-4401", "Partha Sen"),
+        createTenant("ls-t2", "Moumita Das", "female", "+91 94567 89003", "+91 94567 89004", "2024-02-15", 5, "XXXX-XXXX-4402", "Subhas Das"),
+      ], { roomNumber: "501", top: 18, left: 12 }),
+      occupiedRoom("ls-502", "502", [
+        createTenant("ls-t3", "Sourav Banerjee", "male", "+91 94567 89005", "+91 94567 89006", "2024-03-01", 10, "XXXX-XXXX-4403", "Amit Banerjee"),
+      ], { roomNumber: "502", top: 18, left: 32 }),
+      occupiedRoom("ls-503", "503", [
+        createTenant("ls-t4", "Ritika Ghosh", "female", "+91 94567 89007", "+91 94567 89008", "2024-03-20", 1, "XXXX-XXXX-4404", "Sanjay Ghosh"),
+        createTenant("ls-t5", "Aniket Roy", "male", "+91 94567 89009", "+91 94567 89010", "2024-04-05", 5, "XXXX-XXXX-4405", "Dipankar Roy"),
+      ], { roomNumber: "503", top: 18, left: 52 }),
+      occupiedRoom("ls-504", "504", [
+        createTenant("ls-t6", "Payel Chatterjee", "female", "+91 94567 89011", "+91 94567 89012", "2024-04-20", 10, "XXXX-XXXX-4406", "Arindam Chatterjee"),
+      ], { roomNumber: "504", top: 18, left: 72 }),
+      occupiedRoom("ls-505", "505", [
+        createTenant("ls-t7", "Debjani Mitra", "female", "+91 94567 89013", "+91 94567 89014", "2024-05-10", 1, "XXXX-XXXX-4407", "Pradip Mitra"),
+        createTenant("ls-t8", "Sayantan Bose", "male", "+91 94567 89015", "+91 94567 89016", "2024-05-25", 5, "XXXX-XXXX-4408", "Tapan Bose"),
+      ], { roomNumber: "505", top: 48, left: 18 }),
+      occupiedRoom("ls-506", "506", [
+        createTenant("ls-t9", "Trisha Sarkar", "female", "+91 94567 89017", "+91 94567 89018", "2024-06-01", 10, "XXXX-XXXX-4409", "Manas Sarkar"),
+        createTenant("ls-t10", "Indrajit Halder", "male", "+91 94567 89019", "+91 94567 89020", "2024-06-15", 1, "XXXX-XXXX-4410", "Bimal Halder"),
+      ], { roomNumber: "506", top: 48, left: 42 }),
+      occupiedRoom("ls-507", "507", [
+        createTenant("ls-t11", "Swati Mukherjee", "female", "+91 94567 89021", "+91 94567 89022", "2024-07-01", 5, "XXXX-XXXX-4411", "Aloke Mukherjee"),
+      ], { roomNumber: "507", top: 48, left: 66 }),
+      occupiedRoom("ls-508", "508", [
+        createTenant("ls-t12", "Arghya Dutta", "male", "+91 94567 89023", "+91 94567 89024", "2024-07-20", 10, "XXXX-XXXX-4412", "Sujit Dutta"),
+        createTenant("ls-t13", "Priyanka Pal", "female", "+91 94567 89025", "+91 94567 89026", "2024-08-01", 1, "XXXX-XXXX-4413", "Ranjan Pal"),
+      ], { roomNumber: "508", top: 72, left: 25 }),
+      occupiedRoom("ls-509", "509", [
+        createTenant("ls-t14", "Rajat Sinha", "male", "+91 94567 89027", "+91 94567 89028", "2024-08-15", 5, "XXXX-XXXX-4414", "Ashok Sinha"),
+        createTenant("ls-t15", "Snigdha Bhattacharya", "female", "+91 94567 89029", "+91 94567 89030", "2024-09-01", 10, "XXXX-XXXX-4415", "Debashis Bhattacharya"),
+      ], { roomNumber: "509", top: 72, left: 55 }),
+      vacantRoom("ls-510", "510", { roomNumber: "510", top: 72, left: 75 }),
+    ],
+  },
+  {
+    id: "prop-006",
+    name: "Urban Nest",
+    address: "Cyber City, Gurgaon",
+    fullAddress: "DLF Phase 3, Cyber City, Gurgaon, Haryana 122002",
+    totalRooms: 24,
+    occupiedRooms: 20,
+    vacantRooms: 4,
+    monthlyIncome: 168000,
+    status: "active",
+    statistics: {
+      totalRooms: 24,
+      occupiedRooms: 20,
+      vacantRooms: 4,
+      totalTenants: 19,
+      girls: 9,
+      boys: 10,
+    },
+    accountSummary: {
+      netCollectedAmount: 1340000,
+      thisMonthCollection: 96000,
+      paidTenantsCount: 15,
+      dueTenantsCount: 4,
+    },
+    rooms: [
+      occupiedRoom("un-601", "601", [
+        createTenant("un-t1", "Harshit Yadav", "male", "+91 95678 90101", "+91 95678 90102", "2024-01-15", 1, "XXXX-XXXX-5501", "Ram Yadav"),
+        createTenant("un-t2", "Sakshi Gupta", "female", "+91 95678 90103", "+91 95678 90104", "2024-02-01", 5, "XXXX-XXXX-5502", "Anil Gupta"),
+      ], { roomNumber: "601", top: 15, left: 10 }),
+      occupiedRoom("un-602", "602", [
+        createTenant("un-t3", "Vivek Anand", "male", "+91 95678 90105", "+91 95678 90106", "2024-02-20", 10, "XXXX-XXXX-5503", "Sunil Anand"),
+      ], { roomNumber: "602", top: 15, left: 30 }),
+      occupiedRoom("un-603", "603", [
+        createTenant("un-t4", "Nandini Chopra", "female", "+91 95678 90107", "+91 95678 90108", "2024-03-05", 1, "XXXX-XXXX-5504", "Raj Chopra"),
+        createTenant("un-t5", "Kunal Arora", "male", "+91 95678 90109", "+91 95678 90110", "2024-03-18", 5, "XXXX-XXXX-5505", "Sanjay Arora"),
+      ], { roomNumber: "603", top: 15, left: 50 }),
+      occupiedRoom("un-604", "604", [
+        createTenant("un-t6", "Ritu Bansal", "female", "+91 95678 90111", "+91 95678 90112", "2024-04-01", 10, "XXXX-XXXX-5506", "Mohan Bansal"),
+      ], { roomNumber: "604", top: 15, left: 70 }),
+      occupiedRoom("un-605", "605", [
+        createTenant("un-t7", "Tarun Goyal", "male", "+91 95678 90113", "+91 95678 90114", "2024-04-15", 1, "XXXX-XXXX-5507", "Ashok Goyal"),
+        createTenant("un-t8", "Preeti Singhal", "female", "+91 95678 90115", "+91 95678 90116", "2024-05-01", 5, "XXXX-XXXX-5508", "Ravi Singhal"),
+      ], { roomNumber: "605", top: 40, left: 15 }),
+      occupiedRoom("un-606", "606", [
+        createTenant("un-t9", "Mohit Tiwari", "male", "+91 95678 90117", "+91 95678 90118", "2024-05-20", 10, "XXXX-XXXX-5509", "Shyam Tiwari"),
+        createTenant("un-t10", "Garima Sood", "female", "+91 95678 90119", "+91 95678 90120", "2024-06-01", 1, "XXXX-XXXX-5510", "Rajesh Sood"),
+      ], { roomNumber: "606", top: 40, left: 40 }),
+      occupiedRoom("un-607", "607", [
+        createTenant("un-t11", "Ayesha Siddiqui", "female", "+91 95678 90121", "+91 95678 90122", "2024-06-15", 5, "XXXX-XXXX-5511", "Wasim Siddiqui"),
+      ], { roomNumber: "607", top: 40, left: 65 }),
+      occupiedRoom("un-608", "608", [
+        createTenant("un-t12", "Parth Jain", "male", "+91 95678 90123", "+91 95678 90124", "2024-07-01", 10, "XXXX-XXXX-5512", "Amit Jain"),
+        createTenant("un-t13", "Bhavika Rathore", "female", "+91 95678 90125", "+91 95678 90126", "2024-07-15", 1, "XXXX-XXXX-5513", "Vikram Rathore"),
+      ], { roomNumber: "608", top: 65, left: 20 }),
+      occupiedRoom("un-609", "609", [
+        createTenant("un-t14", "Naveen Hooda", "male", "+91 95678 90127", "+91 95678 90128", "2024-08-01", 5, "XXXX-XXXX-5514", "Satish Hooda"),
+        createTenant("un-t15", "Charu Mittal", "female", "+91 95678 90129", "+91 95678 90130", "2024-08-15", 10, "XXXX-XXXX-5515", "Rakesh Mittal"),
+      ], { roomNumber: "609", top: 65, left: 45 }),
+      occupiedRoom("un-610", "610", [
+        createTenant("un-t16", "Yashika Oberoi", "female", "+91 95678 90131", "+91 95678 90132", "2024-09-01", 1, "XXXX-XXXX-5516", "Manoj Oberoi"),
+        createTenant("un-t17", "Dhruv Lamba", "male", "+91 95678 90133", "+91 95678 90134", "2024-09-15", 5, "XXXX-XXXX-5517", "Anil Lamba"),
+      ], { roomNumber: "610", top: 65, left: 70 }),
+      vacantRoom("un-611", "611", { roomNumber: "611", top: 85, left: 35 }),
+    ],
+  },
+];
+
+export const DUMMY_PROPERTY_DETAILS_MAP = new Map(
+  DUMMY_PROPERTY_DETAILS.map((property) => [property.id, property]),
+);

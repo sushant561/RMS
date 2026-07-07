@@ -1,0 +1,10 @@
+export { LandlordDashboard } from "@/modules/landlord/components/dashboard/landlord-dashboard";
+export { PropertyDetailsView } from "@/modules/landlord/components/property-details/property-details-view";
+export { DashboardShell } from "@/modules/landlord/components/layout/dashboard-shell";
+export { DUMMY_PROPERTIES, computeDashboardStats } from "@/modules/landlord/data/dummy-properties";
+export { LANDLORD_NAV_ITEMS } from "@/modules/landlord/constants/navigation";
+export { getPropertyDetailById } from "@/modules/landlord/utils/get-property-detail";
+export type { Property, PropertyDetail, PropertyStatus, PropertyStatistics, PropertyAccountSummary } from "@/modules/landlord/types/property";
+export type { Room, RoomStatus, RoomMarker } from "@/modules/landlord/types/room";
+export type { Tenant, TenantGender } from "@/modules/landlord/types/tenant";
+export type { DashboardStat, DashboardStats, NavItem } from "@/modules/landlord/types/dashboard";

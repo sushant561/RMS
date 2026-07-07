@@ -1,0 +1,23 @@
+import type { Metadata } from "next";
+import "./globals.css";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import env from "@/lib/env";
+
+export const metadata: Metadata = {
+  title: env.appName,
+  description: "Rent Management System for landlords",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body>
+        <TooltipProvider>{children}</TooltipProvider>
+      </body>
+    </html>
+  );
+}

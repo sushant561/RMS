@@ -11,3 +11,15 @@ export interface Tenant {
   fatherName: string;
   gender: TenantGender;
 }
+
+export interface TenantWithContext extends Tenant {
+  propertyId: string;
+  propertyName: string;
+  roomNumber: string;
+}
+
+export interface PropertyTenantGroup {
+  propertyId: string;
+  propertyName: string;
+  tenants: TenantWithContext[];
+}

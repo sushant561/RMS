@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
 
+import { RentCollectionView } from "@/modules/landlord/components/rent-collection/rent-collection-view";
+
 export const metadata: Metadata = {
   title: "Rent Collection | Rent Management System",
 };
 
 export default function RentCollectionPage() {
-  return (
-    <div className="flex min-h-[50vh] flex-col items-center justify-center text-center">
-      <h2 className="text-2xl font-semibold tracking-tight">Rent Collection</h2>
-      <p className="mt-2 text-sm text-muted-foreground">Coming soon</p>
-    </div>
-  );
+  return <RentCollectionView />;
 }
